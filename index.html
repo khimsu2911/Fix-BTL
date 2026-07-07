@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriCheck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-blur blur-1"></div>
+  <div class="bg-blur blur-2"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <div class="brand-name">NutriCheck</div>
+          <div class="brand-sub">Calorie & Macro Tracker</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+        <button id="settingsToggle" class="icon-btn" aria-label="Open settings">⚙️</button>
+        <nav class="nav">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#foods">Foods</a>
+          <a href="#log">Food Log</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <div class="pill">Smart daily nutrition tracking</div>
+        <h1>Track calories with clarity and precision.</h1>
+        <p>
+          Log meals, monitor calories, and stay on top of protein, carbs, fats, fiber, sugar, and sodium with a clean dashboard.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#dashboard">Start tracking</a>
+          <a class="btn secondary" href="#foods">Browse foods</a>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-card">
+            <span>Goal</span>
+            <strong><input id="goalInput" class="inline-input" type="number" value="2200" min="800" step="50"></strong>
+          </div>
+          <div class="mini-card">
+            <span>Logged today</span>
+            <strong id="loggedCount">0 meals</strong>
+          </div>
+          <div class="mini-card">
+            <span>Remaining</span>
+            <strong id="remainingTop">2200 kcal</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=80" alt="Healthy meal" />
+        <div class="floating-card card-1">
+          <span>Daily calories</span>
+          <strong id="heroCalories">0</strong>
+        </div>
+        <div class="floating-card card-2">
+          <span>Protein</span>
+          <strong id="heroProtein">0g</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard-grid">
+      <div class="panel reveal stats-panel">
+        <div class="panel-head">
+          <h2>Daily overview</h2>
+          <span id="todayDate"></span>
+        </div>
+
+        <div class="calorie-ring">
+          <div class="ring-inner">
+            <strong id="calorieValue">0</strong>
+            <span>kcal</span>
+          </div>
+        </div>
+
+        <div class="progress-meta">
+          <div>
+            <span>Consumed</span>
+            <strong id="consumedText">0 kcal</strong>
+          </div>
+          <div>
+            <span>Remaining</span>
+            <strong id="remainingText">2200 kcal</strong>
+          </div>
+        </div>
+
+        <div class="macro-bars">
+          <div class="macro-item">
+            <div class="macro-top">
+              <span>Protein</span>
+              <strong id="proteinText">0g</strong>
+            </div>
+            <div class="bar"><div id="proteinBar" class="fill protein"></div></div>
+          </div>
+          <div class="macro-item">
+            <div class="macro-top">
+              <span>Carbs</span>
+              <strong id="carbText">0g</strong>
+            </div>
+            <div class="bar"><div id="carbBar" class="fill carb"></div></div>
+          </div>
+          <div class="macro-item">
+            <div class="macro-top">
+              <span>Fat</span>
+              <strong id="fatText">0g</strong>
+            </div>
+            <div class="bar"><div id="fatBar" class="fill fat"></div></div>
+          </div>
+          <div class="macro-item secondary-metrics">
+            <div class="macro-top">
+              <span>Fiber</span>
+              <strong id="fiberText">0g</strong>
+            </div>
+            <div class="bar"><div id="fiberBar" class="fill protein"></div></div>
+          </div>
+          <div class="macro-item secondary-metrics">
+            <div class="macro-top">
+              <span>Sugar</span>
+              <strong id="sugarText">0g</strong>
+            </div>
+            <div class="bar"><div id="sugarBar" class="fill fat"></div></div>
+          </div>
+          <div class="macro-item secondary-metrics">
+            <div class="macro-top">
+              <span>Sodium</span>
+              <strong id="sodiumText">0mg</strong>
+            </div>
+            <div class="bar"><div id="sodiumBar" class="fill carb"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal form-panel">
+        <div class="panel-head">
+          <h2>Quick add meal</h2>
+          <span>Instant macro calculation</span>
+        </div>
+
+        <div class="form-grid">
+          <label>Food name<input id="foodName" type="text" placeholder="Chicken breast" /></label>
+          <label>Meal type
+            <select id="mealType">
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+              <option>Snack</option>
+            </select>
+          </label>
+          <label>Weight (g)<input id="grams" type="number" value="100" /></label>
+          <label>Calories / 100g<input id="calories" type="number" value="165" /></label>
+          <label>Protein / 100g<input id="protein" type="number" value="31" /></label>
+          <label>Carbs / 100g<input id="carb" type="number" value="0" /></label>
+          <label>Fat / 100g<input id="fat" type="number" value="3.6" /></label>
+          <label>Category<input id="category" type="text" value="Protein" /></label>
+          <label>Fiber / 100g<input id="fiber" type="number" value="0" /></label>
+          <label>Sugar / 100g<input id="sugar" type="number" value="0" /></label>
+          <label>Sodium / 100g<input id="sodium" type="number" value="74" /></label>
+          <label>Note<input id="note" type="text" placeholder="Optional" /></label>
+        </div>
+
+        <button id="addMeal" class="btn primary full">Add to log</button>
+      </div>
+    </section>
+
+    <section class="section chart-section">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h2>Macro balance</h2>
+          <span>Today</span>
+        </div>
+        <div id="macroChart" class="chart-wrap"></div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h2>Weekly calories</h2>
+          <span>Last 7 days</span>
+        </div>
+        <div id="weeklyChart" class="chart-wrap"></div>
+      </div>
+    </section>
+
+    <section id="foods" class="section">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Popular foods</div>
+          <h2>Fast access food library</h2>
+        </div>
+      </div>
+      <div id="foodGrid" class="food-grid"></div>
+    </section>
+
+    <section id="log" class="section log-section">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h2>Food log</h2>
+          <div class="panel-actions">
+            <button id="filterBreakfast" class="text-btn">Breakfast</button>
+            <button id="filterLunch" class="text-btn">Lunch</button>
+            <button id="filterDinner" class="text-btn">Dinner</button>
+            <button id="filterSnack" class="text-btn">Snack</button>
+            <button id="clearFilter" class="text-btn">All</button>
+            <button id="clearLog" class="text-btn danger">Clear all</button>
+            <span>Today’s entries</span>
+          </div>
+        </div>
+        <div id="logList" class="log-list"></div>
+      </div>
+
+      <div class="panel reveal side-panel">
+        <div class="panel-head">
+          <h2>Goal status</h2>
+          <span>Daily target</span>
+        </div>
+
+        <div class="goal-card">
+          <div class="goal-row">
+            <span>Target</span>
+            <strong id="goalShown">2200 kcal</strong>
+          </div>
+          <div class="goal-row">
+            <span>Consumed</span>
+            <strong id="goalConsumed">0 kcal</strong>
+          </div>
+          <div class="goal-row">
+            <span>Remaining</span>
+            <strong id="goalRemaining">2200 kcal</strong>
+          </div>
+        </div>
+
+        <div class="history-box">
+          <div class="panel-head">
+            <h2>Progress</h2>
+            <span>Streak & weight</span>
+          </div>
+          <div class="history-grid">
+            <label>Weight (kg)<input id="weightInput" type="number" step="0.1" value="0"></label>
+            <label>Step count<input id="stepsInput" type="number" value="0"></label>
+            <label>Water (L)<input id="waterInput" type="number" step="0.1" value="0"></label>
+            <button id="saveProfile" class="btn secondary full">Save profile</button>
+          </div>
+        </div>
+
+        <div class="tips">
+          <h3>Tracking tips</h3>
+          <ul>
+            <li>Log meals right after eating.</li>
+            <li>Use gram-based entries for better accuracy.</li>
+            <li>Balance protein, carbs, fat, fiber, and sodium.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2>Settings</h2>
+        <button id="closeSettings" class="text-btn">Close</button>
+      </div>
+
+      <div class="settings-grid">
+        <label>Username<input id="usernameInput" type="text" placeholder="Guest"></label>
+        <label>Daily goal<input id="modalGoalInput" type="number" min="800" step="50"></label>
+        <label>Language<input id="languageInput" type="text" value="English"></label>
+        <button id="exportData" class="btn secondary full">Export JSON</button>
+        <label class="file-label">Import JSON<input id="importData" type="file" accept="application/json"></label>
+        <button id="resetApp" class="btn danger full">Reset app</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
